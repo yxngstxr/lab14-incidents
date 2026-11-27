@@ -1,0 +1,3 @@
+.env
+report/screens/*.tmp
+__pycache__/

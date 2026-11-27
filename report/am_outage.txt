@@ -1,0 +1,5 @@
+HighErrorRatio payments suppressed inhibitedBy
+TargetDown payments active 
+HighErrorRatio shop suppressed inhibitedBy
+CheckoutErrorBudgetFastBurn  suppressed inhibitedBy
+CheckoutErrorBudgetSlowBurn  suppressed inhibitedBy

@@ -1,0 +1,10 @@
+2026-11-27T13:09:03Z stack up, payments 1.0.0, starter config
+2026-11-27T13:23:57Z DEPLOY payments 1.1.0 (starter alert config) [phase 2]
+2026-11-27T13:39:16Z APPLY final rules.yml + alertmanager.yml (payments still 1.1.0) [phase 3: Task 2 + Task 3 after]
+2026-11-27T14:10:53Z ROLLBACK payments 1.0.0 [phase 4: Task 3 AFTER window starts, new config]
+2026-11-27T14:25:53Z DEPLOY payments 1.1.0 [Task 3 AFTER: 1.1.0 half starts] [FINAL CHALLENGE starts]
+2026-11-27T14:40:53Z STOP payments (docker compose stop payments) [Task 3 AFTER window ends]
+2026-11-27T14:42:53Z START payments (docker compose start payments, still 1.1.0)
+2026-11-27T14:47:53Z ROLLBACK payments 1.0.0 (docker compose up -d payments)
+2026-11-27T14:48:06Z final script done
+2026-11-27T15:15:31Z docker compose down && docker compose up -d  [Task 5 reload test]

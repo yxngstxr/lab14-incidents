@@ -1,0 +1,25 @@
+route:
+  receiver: tickets                 # default: not urgent
+  group_by: [alertname, job]        # one notification per problem, not per label combination
+  group_wait: 30s                   # wait for related alerts to arrive and send them together
+  group_interval: 5m                # new alerts in an existing group: at most every 5 minutes
+  repeat_interval: 4h               # still firing? remind, but not every minute
+  routes:
+    - matchers: [severity="page"]
+      receiver: pager
+      repeat_interval: 1h
+
+inhibit_rules:
+  # if payments is down, do not also page about checkout errors caused by it
+  - source_matchers: [alertname="TargetDown", job="payments"]
+    target_matchers: [alertname=~"CheckoutErrorBudget.*|HighErrorRatio"]
+
+receivers:
+  - name: pager
+    webhook_configs:
+      - url: http://webhook:8080/pager
+        send_resolved: true
+  - name: tickets
+    webhook_configs:
+      - url: http://webhook:8080/tickets
+        send_resolved: true

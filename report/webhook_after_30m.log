@@ -1,0 +1,6 @@
+2026-11-27T14:18:59.011051440Z /pager [RESOLVED] CheckoutErrorBudgetFastBurn {'service': 'shop', 'severity': 'page', 'slo': 'checkout-availability'} :: Checkout is burning its error budget 16.1x too fast (1h window, page threshold 14.4x)
+2026-11-27T14:20:00.274299266Z /tickets [RESOLVED] HighErrorRatio {'job': 'payments', 'severity': 'ticket'} :: payments: 2.098% of requests return 5xx (last 5m, threshold 2 %)
+2026-11-27T14:20:00.291232418Z /tickets [RESOLVED] HighErrorRatio {'job': 'shop', 'severity': 'ticket'} :: shop: 2.074% of requests return 5xx (last 5m, threshold 2 %)
+2026-11-27T14:32:30.712958282Z /tickets [FIRING] HighErrorRatio {'job': 'payments', 'severity': 'ticket'} :: payments: 4.615% of requests return 5xx (last 5m, threshold 2 %)
+2026-11-27T14:34:20.366629693Z /tickets [FIRING] HighErrorRatio {'job': 'shop', 'severity': 'ticket'} :: shop: 3.556% of requests return 5xx (last 5m, threshold 2 %)
+2026-11-27T14:34:52.265917131Z /pager [FIRING] CheckoutErrorBudgetFastBurn {'service': 'shop', 'severity': 'page', 'slo': 'checkout-availability'} :: Checkout is burning its error budget 15.4x too fast (1h window, page threshold 14.4x)
